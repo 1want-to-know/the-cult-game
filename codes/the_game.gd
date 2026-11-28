@@ -8,7 +8,7 @@ func _ready() -> void:
 func _option_1():
 	match ev.situation:
 		0:
-			if FriendChar1.stats.friend == true:
+			if ev.friend_char1_stats.friend == true:
 				print("gotowe")
 			else:
 				print("nie gotowe, szmato")

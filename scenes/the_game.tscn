@@ -9,11 +9,6 @@
 [ext_resource type="Texture2D" uid="uid://1ewrrpoux1ic" path="res://images/cloud_basic2.png" id="6_q43lf"]
 [ext_resource type="PackedScene" uid="uid://d4f1u3xabf7bj" path="res://characters/friend_char_1.tscn" id="8_cxvok"]
 [ext_resource type="Script" uid="uid://cahfhx5vgpbl2" path="res://codes/chts1.gd" id="8_w211t"]
-[ext_resource type="Script" uid="uid://c4r7t821477xu" path="res://codes/char_stats.gd" id="10_jq0i5"]
-
-[sub_resource type="Resource" id="Resource_oyo4l"]
-script = ExtResource("10_jq0i5")
-metadata/_custom_type_script = "uid://c4r7t821477xu"
 
 [node name="the_game" type="Node2D" unique_id=2075177200]
 script = ExtResource("1_i7k80")
@@ -80,7 +75,6 @@ script = ExtResource("8_w211t")
 
 [node name="friend_char1" parent="." unique_id=179818457 instance=ExtResource("8_cxvok")]
 position = Vector2(895, 299)
-stats = SubResource("Resource_oyo4l")
 
 [connection signal="pressed" from="Button" to="Button" method="_on_pressed"]
 [connection signal="pressed" from="Button2" to="Button2" method="_on_pressed"]
