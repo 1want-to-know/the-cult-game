@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://cqn5ahbckygop"]
 
-[ext_resource type="PackedScene" uid="uid://dswlc2xcqnyvp" path="res://characters/main_character.tscn" id="1_cltob"]
+[ext_resource type="PackedScene" uid="uid://dswlc2xcqnyvp" path="res://characters/main_ghangde.tscn" id="1_cltob"]
 [ext_resource type="Script" uid="uid://b350i2m6cwmpl" path="res://codes/the_game.gd" id="1_i7k80"]
 [ext_resource type="Texture2D" uid="uid://deeaw7frfwris" path="res://backgrounds/background-outdoor1.png" id="2_hscpy"]
 [ext_resource type="PackedScene" uid="uid://dag2xhej8rj54" path="res://scenes/user_ui.tscn" id="2_v8ewd"]
 [ext_resource type="Script" uid="uid://bqjedugjjywuj" path="res://codes/chts.gd" id="4_4hf38"]
 [ext_resource type="Texture2D" uid="uid://bdylt2aew6vnl" path="res://images/cloud_basic1.png" id="5_8hem6"]
 [ext_resource type="Texture2D" uid="uid://1ewrrpoux1ic" path="res://images/cloud_basic2.png" id="6_q43lf"]
-[ext_resource type="PackedScene" uid="uid://d4f1u3xabf7bj" path="res://characters/friend_char_1.tscn" id="8_cxvok"]
+[ext_resource type="PackedScene" uid="uid://d4f1u3xabf7bj" path="res://characters/gotla.tscn" id="8_cxvok"]
 [ext_resource type="Script" uid="uid://cahfhx5vgpbl2" path="res://codes/chts1.gd" id="8_w211t"]
 
 [node name="the_game" type="Node2D" unique_id=2075177200]

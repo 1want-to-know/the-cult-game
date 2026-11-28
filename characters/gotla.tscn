@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://d4f1u3xabf7bj"]
 
-[ext_resource type="Script" uid="uid://dxopythl1u6xa" path="res://codes/friend_char_1.gd" id="1_gaab0"]
 [ext_resource type="Texture2D" uid="uid://dm4airhrklx5o" path="res://images/char2.png" id="1_th0id"]
-[ext_resource type="Script" uid="uid://c4r7t821477xu" path="res://codes/char_stats.gd" id="2_85i3f"]
+[ext_resource type="Script" uid="uid://dxopythl1u6xa" path="res://codes/gotla_code.gd" id="1_veoir"]
+[ext_resource type="Script" uid="uid://c4r7t821477xu" path="res://codes/opi_stats.gd" id="2_veoir"]
 
 [sub_resource type="Resource" id="Resource_w211t"]
-script = ExtResource("2_85i3f")
+script = ExtResource("2_veoir")
 friend = true
 metadata/_custom_type_script = "uid://c4r7t821477xu"
 
@@ -32,8 +32,8 @@ animations = [{
 "speed": 2.0
 }]
 
-[node name="friend_char1" type="CharacterBody2D" unique_id=982802066]
-script = ExtResource("1_gaab0")
+[node name="gotla" type="CharacterBody2D" unique_id=982802066]
+script = ExtResource("1_veoir")
 stats = SubResource("Resource_w211t")
 
 [node name="char1" type="AnimatedSprite2D" parent="." unique_id=123125685]

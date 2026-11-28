@@ -10,4 +10,4 @@ signal change_the_situation
 signal change_opinion
 
 #character's opinions
-@export var friend_char1_stats: char_stats
+@export var gotla_opi: opi_stats

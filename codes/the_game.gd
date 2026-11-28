@@ -3,12 +3,12 @@ extends Node2D
 func _ready() -> void:
 	ev.option_1.connect(_option_1)
 	ev.option_2.connect(_option_2)
-	ev.change_the_situation.connect(_use_var)
+	ev.change_the_situation.connect(_test_change_situation)
 
 func _option_1():
 	match ev.situation:
 		0:
-			if ev.friend_char1_stats.friend == true:
+			if ev.gotla_opi.friend:
 				print("gotowe")
 			else:
 				print("nie gotowe, szmato")
@@ -27,6 +27,7 @@ func _option_2():
 			print('no dobra, dość! 1')
 	
 
-func _use_var():
+
+func _test_change_situation():
 	ev.situation += 1
 	print(ev.situation)
