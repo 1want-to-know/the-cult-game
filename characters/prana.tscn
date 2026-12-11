@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://buag5n6ffi2w6"]
+
+[ext_resource type="Texture2D" uid="uid://dtamjno2b8ffw" path="res://images/prana.png" id="1_ap8qb"]
+[ext_resource type="Script" uid="uid://bx0jnx0gxtqos" path="res://codes/prana_code.gd" id="1_l3lyw"]
+[ext_resource type="Script" uid="uid://c4r7t821477xu" path="res://codes/opi_stats.gd" id="2_logqr"]
+
+[sub_resource type="Resource" id="Resource_l3lyw"]
+script = ExtResource("2_logqr")
+name = "prana"
+metadata/_custom_type_script = "uid://c4r7t821477xu"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ap8qb"]
+atlas = ExtResource("1_ap8qb")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l3lyw"]
+atlas = ExtResource("1_ap8qb")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qm54p"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ap8qb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l3lyw")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.0
+}]
+
+[node name="Prana" type="CharacterBody2D" unique_id=1559852830]
+script = ExtResource("1_l3lyw")
+stats = SubResource("Resource_l3lyw")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1629969361]
+scale = Vector2(10, 10)
+sprite_frames = SubResource("SpriteFrames_qm54p")
+autoplay = "default"
+frame_progress = 0.08767374

@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-@onready var char1s = get_node("char1")
+@onready var char1s = get_node("char1") #it's his sprite
 
 func _ready() -> void:
 	ev.option_1.connect(_option_1)
@@ -10,7 +10,9 @@ func _ready() -> void:
 func _option_1():
 	match ev.situation:
 		0:
+#			if ev.prana_opi.friend:
 			char1s.animation = "default_costume"
+#			else: pass
 
 func _option_2():
 	match ev.situation:

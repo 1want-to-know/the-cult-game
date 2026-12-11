@@ -6,6 +6,7 @@
 
 [sub_resource type="Resource" id="Resource_w211t"]
 script = ExtResource("2_veoir")
+name = "gotla"
 friend = true
 metadata/_custom_type_script = "uid://c4r7t821477xu"
 

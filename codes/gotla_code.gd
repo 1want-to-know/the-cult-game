@@ -8,5 +8,5 @@ func _ready() -> void:
 	print(stats)
 
 func _change_op():
-	ev.gotla_opi.friend = not ev.gotla_opi.friend
-	print(ev.gotla_opi.friend)
+	stats.friend = not stats.friend
+	print("gotla ", stats.friend)
