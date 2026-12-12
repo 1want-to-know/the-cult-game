@@ -34,19 +34,11 @@ func _option_1():
 func _option_2():
 	match ev.situation:
 		0:
-			if char_place1.get_child_count() > 0:
-				for old_child in $place_char_appear1.get_children():
-					$place_char_appear1.remove_child(old_child)
-					old_child.queue_free()
-			
+			del_old_child(char_place1)
 			var new_char = prana.instantiate()
 			char_place1.add_child(new_char)
 		1:
-			if char_place2.get_child_count() > 0:
-				for old_child in $place_char_appear2.get_children():
-					$place_char_appear2.remove_child(old_child)
-					old_child.queue_free()
-			
+			del_old_child(char_place2)
 			var new_char = gotla.instantiate()
 			char_place2.add_child(new_char)
 		2:
@@ -57,3 +49,11 @@ func _option_2():
 func _test_change_situation():
 	ev.situation += 1
 	print(ev.situation)
+
+
+#some useful funcs
+func del_old_child(spawn):
+	if spawn.get_child_count() > 0:
+		for old_child in spawn.get_children():
+			spawn.remove_child(old_child)
+			old_child.queue_free()
