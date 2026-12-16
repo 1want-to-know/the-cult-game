@@ -12,7 +12,7 @@ config_version=5
 
 config/name="The Cult"
 run/main_scene="uid://cqn5ahbckygop"
-config/features=PackedStringArray("4.7", "Forward Plus")
+config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://images/icon.svg"
 
 [autoload]
@@ -23,6 +23,10 @@ ev="*uid://b0yvjn0onjjbi"
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[dotnet]
+
+project/assembly_name="The Cult"
 
 [physics]
 
