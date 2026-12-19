@@ -30,7 +30,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"new_animation",
-"speed": 2.0
+"speed": 1.0
 }]
 
 [node name="gotla" type="CharacterBody2D" unique_id=982802066]
@@ -42,4 +42,4 @@ scale = Vector2(10, 10)
 sprite_frames = SubResource("SpriteFrames_7wdg0")
 animation = &"new_animation"
 autoplay = "new_animation"
-frame_progress = 0.20085151
+frame_progress = 0.33156073

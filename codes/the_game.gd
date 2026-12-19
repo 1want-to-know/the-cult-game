@@ -13,48 +13,40 @@ func _ready() -> void:
 	ev.change_the_situation.connect(_test_change_situation)
 
 func _option_1():
-	match ev.num_situation:
-		0:
-			if char_place1.get_child_count() > 0:
-				var current_char = char_place1.get_child(0)
-				if current_char.stats.friend:
-					print("gotowe")
-				else:
-					print("nie gotowe, szmato")
-		1:
-			if char_place1.get_child_count() > 0:
-				var current_char = char_place1.get_child(0)
-				if current_char.stats.friend:
-					print('ty kurwo :/')
-				else:
-					print("print('ty kurwo :/')")
-		2:
+	match ev.situations.values()[ev.num_situation]:
+		'nothing':
+			pass
+		'greetings_one':
+			pass
+		'shit?':
 			print('no dobra, dość!')
 
 func _option_2():
-	match ev.num_situation:
-		0:
-			del_old_child(char_place1)
-			var new_char = prana.instantiate()
-			char_place1.add_child(new_char)
-		1:
-			del_old_child(char_place2)
-			var new_char = gotla.instantiate()
-			char_place2.add_child(new_char)
-		2:
+	match ev.situations.values()[ev.num_situation]:
+		'nothing':
+			pass
+		'greetings_one':
+			pass
+		'shit?':
 			print('no dobra, dość! 1')
 	
-
 
 func _test_change_situation():
 	ev.num_situation += 1
 	ev.current_situation = ev.situations.values()[ev.num_situation]
 	print(ev.num_situation)
 	print(ev.current_situation)
-
+	match ev.situations.values()[ev.num_situation]:
+		'greetings_one':
+			add_new_child(char_place1)
 
 
 #some useful funcs
+func add_new_child(spawn):
+	del_old_child(spawn)
+	var new_char = gotla.instantiate()
+	spawn.add_child(new_char)
+
 func del_old_child(spawn):
 	if spawn.get_child_count() > 0:
 		for old_child in spawn.get_children():

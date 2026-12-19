@@ -8,15 +8,15 @@ func _ready() -> void:
 
 
 func _option_1():
-	match ev.num_situation:
-		0:
+	match ev.situations.values()[ev.num_situation]:
+		'nothing':
 #			if ev.prana_opi.friend:
 			char1s.animation = "default_costume"
 #			else: pass
 
 func _option_2():
-	match ev.num_situation:
-		0:
+	match ev.situations.values()[ev.num_situation]:
+		'nothing':
 			char1s.animation = "default"
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
