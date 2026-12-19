@@ -13,7 +13,7 @@ func _ready() -> void:
 	ev.change_the_situation.connect(_test_change_situation)
 
 func _option_1():
-	match ev.situation:
+	match ev.num_situation:
 		0:
 			if char_place1.get_child_count() > 0:
 				var current_char = char_place1.get_child(0)
@@ -32,7 +32,7 @@ func _option_1():
 			print('no dobra, dość!')
 
 func _option_2():
-	match ev.situation:
+	match ev.num_situation:
 		0:
 			del_old_child(char_place1)
 			var new_char = prana.instantiate()
@@ -47,8 +47,11 @@ func _option_2():
 
 
 func _test_change_situation():
-	ev.situation += 1
-	print(ev.situation)
+	ev.num_situation += 1
+	ev.current_situation = ev.situations.values()[ev.num_situation]
+	print(ev.num_situation)
+	print(ev.current_situation)
+
 
 
 #some useful funcs

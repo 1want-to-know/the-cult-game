@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://c056dk87tm2ix" path="res://scenes/option2.tscn" id="2_say87"]
 [ext_resource type="AudioStream" uid="uid://btkxultvnjl7x" path="res://music/main-music3.wav" id="3_gcgur"]
 
-[node name="Control" type="Control" unique_id=1966084794]
+[node name="user_ui" type="Control" unique_id=1966084794]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -30,3 +30,15 @@ offset_bottom = 602.0
 stream = ExtResource("3_gcgur")
 volume_db = -15.0
 autoplay = true
+
+[node name="dialog1" type="Label" parent="." unique_id=459814823]
+layout_mode = 0
+offset_top = 474.0
+offset_right = 1152.0
+offset_bottom = 560.0
+
+[node name="dialog2" type="Label" parent="." unique_id=1706092604]
+layout_mode = 0
+offset_top = 560.0
+offset_right = 1152.0
+offset_bottom = 648.0

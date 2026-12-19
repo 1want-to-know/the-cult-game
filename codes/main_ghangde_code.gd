@@ -8,14 +8,14 @@ func _ready() -> void:
 
 
 func _option_1():
-	match ev.situation:
+	match ev.num_situation:
 		0:
 #			if ev.prana_opi.friend:
 			char1s.animation = "default_costume"
 #			else: pass
 
 func _option_2():
-	match ev.situation:
+	match ev.num_situation:
 		0:
 			char1s.animation = "default"
 

@@ -1,7 +1,14 @@
 extends Node
 
 #i'll change it into string with names of the situations
-var situation = 0
+var situations = {
+	100: 'nothing',
+	101: 'greetings_one',
+	666: 'shit?'
+} # 100, 101 etc. are id, not num_situation. idk it's for future i guess... oops, yagni(
+
+var num_situation = 0
+var current_situation = situations.values()[num_situation]
 
 #signals
 signal option_1
