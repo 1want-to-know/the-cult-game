@@ -10,15 +10,20 @@ extends Node2D
 @onready var diatext1 = $user_ui/dialog1
 @onready var diatext2 = $user_ui/dialog2
 
-
 @onready var opti_buttons = $user_ui/buttons
 @onready var option_button1 = $user_ui/buttons/option1
 @onready var option_button2 = $user_ui/buttons/option2
+
+var current_scene = {} #don't place it in any func!
+
 
 func _ready() -> void:
 	ev.option_1.connect(_option_1)
 	ev.option_2.connect(_option_2)
 	ev.change_the_situation.connect(_test_change_situation)
+	
+	var scene_file = FileAccess.get_file_as_string("res://resourses/scenes.json") #takes raw text
+	current_scene = JSON.parse_string(scene_file) #makes raw text useable. u need current_scene at the start of the code
 
 func _option_1():
 	match ev.situations.values()[ev.num_situation]:
@@ -40,21 +45,22 @@ func _option_2():
 	
 
 #it's gonna be a god func, not good. i need to seperate count and situations
-#make situations as a file?
 func _test_change_situation():
 	ev.num_situation += 1
+	#can you do sth with name current_situation for not mixing up with current_scene?
 	ev.current_situation = ev.situations.values()[ev.num_situation]
-	match ev.situations.values()[ev.num_situation]:
-		"greetings_one":
-			add_new_child(char_place1)
-			speak(1, "101_1")
-			await wait(1.5)
-			speak(2, "101_2")
-			await wait(1)
-			speak(1, "101_3")
-			await wait(2)
-			del_all_speak()
-			show_options()
+	play_scene("101")
+
+
+func play_scene(id: String) -> void:
+	var scene = current_scene[id]
+	add_new_child(char_place1)
+	for line in scene["lines"]: #this cycle can create a lot of scenes thanks to scenes.json
+		speak(line["slot"], line["text"])
+		await wait(float(line["wait"]))
+	options_text(id)
+	del_all_speak_show_options()
+
 
 
 
@@ -76,15 +82,19 @@ func wait(sec: float):
 	return get_tree().create_timer(sec).timeout
 
 
-func speak(dialog_num: int, id: String):
-	match dialog_num:
-		1: diatext1.text = ev.dialogs[id]
-		2: diatext2.text = ev.dialogs[id]
+func speak(dialog_place: String, text: String):
+	match dialog_place:
+		"1": diatext1.text = text
+		"2": diatext2.text = text
 
 
-func del_all_speak() -> void:
+func options_text(id: String) -> void:
+	var scene = current_scene[id]
+	option_button1.text = scene["options"][0]
+	option_button2.text = scene["options"][1]
+
+
+func del_all_speak_show_options() -> void:
 	diatext1.text = ""
 	diatext2.text = ""
-
-func show_options() -> void:
 	opti_buttons.visible = true

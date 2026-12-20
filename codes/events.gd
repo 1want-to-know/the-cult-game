@@ -1,19 +1,5 @@
 extends Node
 
-var situations = {
-	100: "nothing",
-	101: "greetings_one",
-	666: "shit?"
-} # 100, 101 etc. are id, not num_situation. idk it's for future i guess... oops, yagni(
-
-var dialogs = {
-	"": "enter the key, maybe?",
-	"0_0": "key's empty, dude...",
-	"101_1": "Gotla: Ohh my mate! Hello!",
-	"101_2": "You: Umm, hi. Who are you?",
-	"101_3": "Gotla: get a choice!",
-}
-
 var num_situation = 0
 var current_situation = situations.values()[num_situation]
 

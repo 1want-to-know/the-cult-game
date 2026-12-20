@@ -1,0 +1,11 @@
+{
+	"101": {
+		"scene_name": "greetings_one",
+		"lines": [
+			{"text": "Gotla: Ohh my mate! Hello!", "slot": "1", "wait": "2"},
+			{"text": "You: Umm, hi. Who are you?", "slot": "2", "wait": "2"},
+			{"text": "Gotla: get a choice!", "slot": "1", "wait": "1"}
+		],
+		"options": ["Kick him", "Help him"]
+	}
+}
