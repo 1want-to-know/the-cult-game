@@ -5,10 +5,7 @@
 [ext_resource type="AudioStream" uid="uid://btkxultvnjl7x" path="res://music/main-music3.wav" id="3_gcgur"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_gcgur"]
-font_size = 22
-
-[sub_resource type="LabelSettings" id="LabelSettings_5movl"]
-font_size = 22
+font_size = 32
 
 [node name="user_ui" type="Control" unique_id=1966084794]
 layout_mode = 3
@@ -36,21 +33,14 @@ offset_top = 489.0
 offset_right = 1014.0
 offset_bottom = 602.0
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2004486968]
+[node name="background_music" type="AudioStreamPlayer" parent="." unique_id=2004486968]
 stream = ExtResource("3_gcgur")
 volume_db = -15.0
 autoplay = true
 
-[node name="dialog1" type="Label" parent="." unique_id=459814823]
+[node name="dialog" type="Label" parent="." unique_id=459814823]
 layout_mode = 0
 offset_top = 491.0
 offset_right = 1152.0
-offset_bottom = 566.0
+offset_bottom = 649.0
 label_settings = SubResource("LabelSettings_gcgur")
-
-[node name="dialog2" type="Label" parent="." unique_id=1706092604]
-layout_mode = 0
-offset_top = 567.0
-offset_right = 1152.0
-offset_bottom = 648.0
-label_settings = SubResource("LabelSettings_5movl")

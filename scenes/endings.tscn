@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://cytmgfkn4chre"]
+
+[ext_resource type="Texture2D" uid="uid://e5okdhqbyssr" path="res://backgrounds/Ending1: Surprize!.png" id="1_814so"]
+[ext_resource type="Script" uid="uid://d2vv511jj3y7y" path="res://codes/endings.gd" id="1_gqejb"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_814so"]
+font_size = 48
+
+[sub_resource type="LabelSettings" id="LabelSettings_gqejb"]
+font_size = 32
+
+[node name="Endings" type="Node2D" unique_id=501460393]
+script = ExtResource("1_gqejb")
+
+[node name="background" type="Sprite2D" parent="." unique_id=1919671268]
+position = Vector2(570, 324)
+scale = Vector2(10.125, 10.125)
+texture = ExtResource("1_814so")
+
+[node name="ending_name" type="Label" parent="." unique_id=983461929]
+offset_top = 336.0
+offset_right = 1154.0
+offset_bottom = 429.0
+label_settings = SubResource("LabelSettings_814so")
+horizontal_alignment = 1
+
+[node name="descript" type="Label" parent="." unique_id=1638467314]
+offset_top = 429.0
+offset_right = 1154.0
+offset_bottom = 647.0
+label_settings = SubResource("LabelSettings_gqejb")
+horizontal_alignment = 1
+autowrap_mode = 2

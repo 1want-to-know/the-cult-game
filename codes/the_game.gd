@@ -7,8 +7,7 @@ extends Node2D
 @onready var char_place1 = $place_char_appear1
 @onready var char_place2 = $place_char_appear2
 
-@onready var diatext1 = $user_ui/dialog1
-@onready var diatext2 = $user_ui/dialog2
+@onready var diatext = $user_ui/dialog
 
 @onready var opti_buttons = $user_ui/buttons
 @onready var option_button1 = $user_ui/buttons/option1
@@ -25,12 +24,47 @@ func _ready() -> void:
 	var scene_file = FileAccess.get_file_as_string("res://resourses/scenes.json") #takes raw text
 	current_scene = JSON.parse_string(scene_file) #makes raw text useable. u need current_scene at the start of the code
 
+
+func _test_change_situation():
+	ev.num_situation += 1
+	#can you do sth with name current_situation for not mixing up with current_scene?
+	ev.current_situation = ev.situations.values()[ev.num_situation]
+	play_scene_before("101")
+
+
+#before the options
+func play_scene_before(id: String) -> void:
+	var scene = current_scene[id]
+	add_new_child(char_place1) #this line makes func not so universal. BAD
+	for line in scene["lines"]: #this cycle can create a lot of scenes thanks to scenes.json
+		speak(line["text"])
+		await wait(line["wait"])
+	options_text(id)
+	del_all_speak_show_options()
+
+
+#after the options
+func play_scene_after(id: String, option: int) -> void:
+	hide_options()
+	var scene = current_scene[id]
+	if option == 1:
+		for line in scene["lines_after1"]:
+			speak(line["text1"])
+			await wait(line["wait1"])
+	elif option == 2:
+		for line in scene["lines_after2"]:
+			speak(line["text2"])
+			await wait(line["wait2"])
+
 func _option_1():
 	match ev.situations.values()[ev.num_situation]:
 		"nothing":
 			pass
 		"greetings_one":
-			pass
+			#refuse offer. Nah, i won't remember it and compare with real text. do sth with this
+			ev.end_num = "end_1" #maybe make end_num more visible?
+			play_scene_after("101", 1)
+			get_tree().change_scene_to_file("res://scenes/endings.tscn")
 		"shit?":
 			print("no dobra, dość!")
 
@@ -39,28 +73,10 @@ func _option_2():
 		"nothing":
 			pass
 		"greetings_one":
-			pass
+			#accept offer. Nah, i won't remember it and compare with real text. do sth with this
+			play_scene_after("101", 2)
 		"shit?":
 			print("no dobra, dość! 1")
-	
-
-#it's gonna be a god func, not good. i need to seperate count and situations
-func _test_change_situation():
-	ev.num_situation += 1
-	#can you do sth with name current_situation for not mixing up with current_scene?
-	ev.current_situation = ev.situations.values()[ev.num_situation]
-	play_scene("101")
-
-
-func play_scene(id: String) -> void:
-	var scene = current_scene[id]
-	add_new_child(char_place1)
-	for line in scene["lines"]: #this cycle can create a lot of scenes thanks to scenes.json
-		speak(line["slot"], line["text"])
-		await wait(float(line["wait"]))
-	options_text(id)
-	del_all_speak_show_options()
-
 
 
 
@@ -82,10 +98,8 @@ func wait(sec: float):
 	return get_tree().create_timer(sec).timeout
 
 
-func speak(dialog_place: String, text: String):
-	match dialog_place:
-		"1": diatext1.text = text
-		"2": diatext2.text = text
+func speak(text: String):
+	diatext.text = text
 
 
 func options_text(id: String) -> void:
@@ -95,6 +109,8 @@ func options_text(id: String) -> void:
 
 
 func del_all_speak_show_options() -> void:
-	diatext1.text = ""
-	diatext2.text = ""
+	diatext.text = ""
 	opti_buttons.visible = true
+
+func hide_options() -> void:
+	opti_buttons.visible = false

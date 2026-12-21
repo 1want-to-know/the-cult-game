@@ -22,6 +22,8 @@ var button_texts = {
 var num_situation = 0
 var current_situation = situations.values()[num_situation]
 
+var end_num = ""
+
 #signals
 signal option_1
 signal option_2

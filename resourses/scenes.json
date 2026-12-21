@@ -2,10 +2,18 @@
 	"101": {
 		"scene_name": "greetings_one",
 		"lines": [
-			{"text": "Gotla: Ohh my mate! Hello!", "slot": "1", "wait": "2"},
-			{"text": "You: Umm, hi. Who are you?", "slot": "2", "wait": "2"},
-			{"text": "Gotla: get a choice!", "slot": "1", "wait": "1"}
+			{"text": "?: Ohh my mate! Hello!", "wait": 2},
+			{"text": "You: Umm, hi. Who are you?", "wait": 2},
+			{"text": "Gotla: I'm Gotla! Are you lost or somethin'?", "wait": 2},
+			{"text": "You: Yeah, a bit-", "wait": 1},
+			{"text": "Gotla: No problem! You can stay here!", "wait": 2.5},
 		],
-		"options": ["Kick him", "Help him"]
+		"options": ["Refuse offer", "Accept offer"],
+		"lines_after1": [
+			{"text1": "Gotla: OKAY Then! By-bye!", "wait1": 2}
+		],
+		"lines_after2": [
+			{"text2": "Gotla: Yay! Follow me!", "wait2": 2}
+		]
 	}
 }
