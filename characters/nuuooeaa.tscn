@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://gydgldhxe1x5"]
+
+[ext_resource type="Texture2D" uid="uid://dx2v3xjbikpw" path="res://images/nuuooeaa.png" id="1_skkqf"]
+[ext_resource type="Script" uid="uid://cnmj8s7w5h2s3" path="res://codes/nuuooeaa.gd" id="1_vc432"]
+[ext_resource type="Script" uid="uid://c4r7t821477xu" path="res://codes/opi_stats.gd" id="2_0uedw"]
+
+[sub_resource type="Resource" id="Resource_0uedw"]
+script = ExtResource("2_0uedw")
+name = "nuuooeaa"
+metadata/_custom_type_script = "uid://c4r7t821477xu"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vc432"]
+atlas = ExtResource("1_skkqf")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0uedw"]
+atlas = ExtResource("1_skkqf")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_e84db"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vc432")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0uedw")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.0
+}]
+
+[node name="nuuooeaa" type="CharacterBody2D" unique_id=1192217581]
+script = ExtResource("1_vc432")
+stats = SubResource("Resource_0uedw")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1055851818]
+scale = Vector2(10, 10)
+sprite_frames = SubResource("SpriteFrames_e84db")
+autoplay = "default"
+frame_progress = 0.62375295

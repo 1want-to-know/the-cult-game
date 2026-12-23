@@ -4,9 +4,4 @@ extends CharacterBody2D
 
 func _ready() -> void:
 	ev.gotla_opi = stats
-	ev.change_opinion.connect(_change_op)
 	print(stats)
-
-func _change_op():
-	stats.friend = not stats.friend
-	print("gotla ", stats.friend)

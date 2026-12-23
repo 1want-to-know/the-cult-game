@@ -1,21 +1,20 @@
 [gd_scene format=3 uid="uid://d4f1u3xabf7bj"]
 
-[ext_resource type="Texture2D" uid="uid://dm4airhrklx5o" path="res://images/char2.png" id="1_th0id"]
 [ext_resource type="Script" uid="uid://dxopythl1u6xa" path="res://codes/gotla_code.gd" id="1_veoir"]
 [ext_resource type="Script" uid="uid://c4r7t821477xu" path="res://codes/opi_stats.gd" id="2_veoir"]
+[ext_resource type="Texture2D" uid="uid://beg6r75bkdc0a" path="res://images/gotla.png" id="3_veoir"]
 
 [sub_resource type="Resource" id="Resource_w211t"]
 script = ExtResource("2_veoir")
 name = "gotla"
-friend = true
 metadata/_custom_type_script = "uid://c4r7t821477xu"
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_gaab0"]
-atlas = ExtResource("1_th0id")
+[sub_resource type="AtlasTexture" id="AtlasTexture_wfnf1"]
+atlas = ExtResource("3_veoir")
 region = Rect2(0, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_85i3f"]
-atlas = ExtResource("1_th0id")
+[sub_resource type="AtlasTexture" id="AtlasTexture_yxv0f"]
+atlas = ExtResource("3_veoir")
 region = Rect2(32, 0, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_7wdg0"]
@@ -23,10 +22,10 @@ resource_local_to_scene = true
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_gaab0")
+"texture": SubResource("AtlasTexture_wfnf1")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_85i3f")
+"texture": SubResource("AtlasTexture_yxv0f")
 }],
 "loop": 1,
 "name": &"new_animation",
@@ -42,4 +41,3 @@ scale = Vector2(10, 10)
 sprite_frames = SubResource("SpriteFrames_7wdg0")
 animation = &"new_animation"
 autoplay = "new_animation"
-frame_progress = 0.33156073

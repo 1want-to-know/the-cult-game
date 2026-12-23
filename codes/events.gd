@@ -14,3 +14,4 @@ signal change_opinion
 #character's opinions
 @export var gotla_opi: opi_stats
 @export var prana_opi: opi_stats
+@export var nuuooeaa_opi: opi_stats

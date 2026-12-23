@@ -7,7 +7,6 @@
 [ext_resource type="Script" uid="uid://bqjedugjjywuj" path="res://codes/chts.gd" id="4_4hf38"]
 [ext_resource type="Texture2D" uid="uid://bdylt2aew6vnl" path="res://images/cloud_basic1.png" id="5_8hem6"]
 [ext_resource type="Texture2D" uid="uid://1ewrrpoux1ic" path="res://images/cloud_basic2.png" id="6_q43lf"]
-[ext_resource type="Script" uid="uid://cahfhx5vgpbl2" path="res://codes/chts1.gd" id="8_w211t"]
 
 [node name="the_game" type="Node2D" unique_id=2075177200]
 script = ExtResource("1_i7k80")
@@ -64,19 +63,13 @@ offset_bottom = 614.0
 text = "Change the situation"
 script = ExtResource("4_4hf38")
 
-[node name="Button2" type="Button" parent="." unique_id=200282570]
-offset_left = 172.0
-offset_top = 26.0
-offset_right = 541.0
-offset_bottom = 147.0
-text = "Change opinion"
-script = ExtResource("8_w211t")
-
 [node name="place_char_appear1" type="Node2D" parent="." unique_id=1731682198]
-position = Vector2(884, 298)
+position = Vector2(921, 298)
 
 [node name="place_char_appear2" type="Node2D" parent="." unique_id=2055611263]
-position = Vector2(733, 291)
+position = Vector2(770, 291)
+
+[node name="place_char_appear3" type="Node2D" parent="." unique_id=591629144]
+position = Vector2(238, 303)
 
 [connection signal="pressed" from="Button" to="Button" method="_on_pressed"]
-[connection signal="pressed" from="Button2" to="Button2" method="_on_pressed"]

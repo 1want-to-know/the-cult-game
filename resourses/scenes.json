@@ -13,7 +13,16 @@
 			{"text1": "Gotla: OKAY Then! By-bye!", "wait1": 2}
 		],
 		"lines_after2": [
-			{"text2": "Gotla: Yay! Follow me!", "wait2": 2}
+			{"text2": "Gotla: Yay! Follow m-!", "wait2": 1}
+		]
+	},
+	"102": {
+		"scene_name": "weird_old-man",
+		"lines": [
+			{"text": "?: Kick him out!", "wait": 2},
+			{"text": "Gotla: This is our new mem-", "wait": 2},
+			{"text": "?: New...", "wait": 1},
+			{"text": "Gotla: Yes!", "wait": 1}
 		]
 	}
 }
