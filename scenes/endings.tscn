@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cytmgfkn4chre"]
 
-[ext_resource type="Texture2D" uid="uid://e5okdhqbyssr" path="res://backgrounds/Ending1: Surprize!.png" id="1_814so"]
 [ext_resource type="Script" uid="uid://d2vv511jj3y7y" path="res://codes/endings.gd" id="1_gqejb"]
+[ext_resource type="Texture2D" uid="uid://e5okdhqbyssr" path="res://backgrounds/Ending1_Surprize!.png" id="2_gqejb"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_814so"]
 font_size = 48
@@ -15,7 +15,7 @@ script = ExtResource("1_gqejb")
 [node name="background" type="Sprite2D" parent="." unique_id=1919671268]
 position = Vector2(570, 324)
 scale = Vector2(10.125, 10.125)
-texture = ExtResource("1_814so")
+texture = ExtResource("2_gqejb")
 
 [node name="ending_name" type="Label" parent="." unique_id=983461929]
 offset_top = 336.0

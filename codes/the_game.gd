@@ -100,7 +100,6 @@ func wait(sec: float):
 	return get_tree().create_timer(sec).timeout
 
 
-#here you write func so you dont need an id for place!!!
 func speak(text: String):
 	if diacount <= 1: diacount += 1
 	elif diacount > 1 or diacount < 0: diacount = 1

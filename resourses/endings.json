@@ -1,6 +1,7 @@
 {
 	"end_1": {
 		"name": "End 1: Surprize!",
-		"description": "You left this strange city. After few days you were starving and thirsty. You found a well, drank water from there... and died. Painfully. In the middle of nowhere."
+		"description": "You left this strange city. After few days you were starving and thirsty. You found a well, drank water from there... and died. Painfully. In the middle of nowhere.",
+		"end_background": "res://backgrounds/Ending1_Surprize!.png"
 	}
 }
