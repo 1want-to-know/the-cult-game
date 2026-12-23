@@ -38,9 +38,16 @@ stream = ExtResource("3_gcgur")
 volume_db = -15.0
 autoplay = true
 
-[node name="dialog" type="Label" parent="." unique_id=459814823]
+[node name="dialog1" type="Label" parent="." unique_id=459814823]
 layout_mode = 0
 offset_top = 491.0
 offset_right = 1152.0
-offset_bottom = 649.0
+offset_bottom = 572.0
+label_settings = SubResource("LabelSettings_gcgur")
+
+[node name="dialog2" type="Label" parent="." unique_id=247159161]
+layout_mode = 0
+offset_top = 572.0
+offset_right = 1152.0
+offset_bottom = 648.0
 label_settings = SubResource("LabelSettings_gcgur")

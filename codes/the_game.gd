@@ -7,12 +7,15 @@ extends Node2D
 @onready var char_place1 = $place_char_appear1
 @onready var char_place2 = $place_char_appear2
 
-@onready var diatext = $user_ui/dialog
+@onready var diatext1 = $user_ui/dialog1
+@onready var diatext2 = $user_ui/dialog2
 
 @onready var opti_buttons = $user_ui/buttons
 @onready var option_button1 = $user_ui/buttons/option1
 @onready var option_button2 = $user_ui/buttons/option2
 
+
+var diacount = 0
 var scenes = {} #it has scenes all the scenes
 #current_scene is in events.gd
 
@@ -97,8 +100,15 @@ func wait(sec: float):
 	return get_tree().create_timer(sec).timeout
 
 
+#here you write func so you dont need an id for place!!!
 func speak(text: String):
-	diatext.text = text
+	if diacount <= 1: diacount += 1
+	elif diacount > 1 or diacount < 0: diacount = 1
+	else: print("diacount is out of range?", diacount)
+	
+	if diacount == 1: diatext1.text = text
+	elif diacount == 2: diatext2.text = text
+	else: print("ERRAR: idk wha'ts going on", diacount)
 
 
 func options_text(id: String) -> void:
@@ -108,7 +118,9 @@ func options_text(id: String) -> void:
 
 
 func del_all_speak_show_options() -> void:
-	diatext.text = ""
+	diacount = 0
+	diatext1.text = ""
+	diatext2.text = ""
 	opti_buttons.visible = true
 
 func hide_options() -> void:
