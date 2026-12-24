@@ -40,14 +40,14 @@ autoplay = true
 
 [node name="dialog1" type="Label" parent="." unique_id=459814823]
 layout_mode = 0
-offset_top = 491.0
+offset_top = 472.0
 offset_right = 1152.0
-offset_bottom = 572.0
+offset_bottom = 553.0
 label_settings = SubResource("LabelSettings_gcgur")
 
 [node name="dialog2" type="Label" parent="." unique_id=247159161]
 layout_mode = 0
-offset_top = 572.0
+offset_top = 554.0
 offset_right = 1152.0
 offset_bottom = 648.0
 label_settings = SubResource("LabelSettings_gcgur")

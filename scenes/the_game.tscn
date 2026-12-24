@@ -11,7 +11,7 @@
 [node name="the_game" type="Node2D" unique_id=2075177200]
 script = ExtResource("1_i7k80")
 
-[node name="BackgroundOutdoor1" type="Sprite2D" parent="." unique_id=333888100]
+[node name="background" type="Sprite2D" parent="." unique_id=333888100]
 position = Vector2(579.00006, 328.99994)
 scale = Vector2(8.271429, 6.6)
 texture = ExtResource("2_hscpy")
@@ -50,7 +50,7 @@ texture = ExtResource("5_8hem6")
 [node name="user_ui" parent="." unique_id=1966084794 instance=ExtResource("2_v8ewd")]
 offset_top = 1.0
 offset_right = 1156.0
-offset_bottom = 654.0
+offset_bottom = 648.0
 
 [node name="main_character" parent="." unique_id=1977380040 instance=ExtResource("1_cltob")]
 position = Vector2(238, 303)
@@ -64,6 +64,7 @@ text = "Change the situation"
 script = ExtResource("4_4hf38")
 
 [node name="place_char_appear1" type="Node2D" parent="." unique_id=1731682198]
+z_index = 1
 position = Vector2(921, 298)
 
 [node name="place_char_appear2" type="Node2D" parent="." unique_id=2055611263]

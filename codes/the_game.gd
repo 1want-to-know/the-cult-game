@@ -75,6 +75,8 @@ func _option_2():
 			play_scene("101_2")
 			await wait(1)
 			spawn_character(nuuooeaa, char_place2)
+			await wait(10) #nah nah nah! scenes.json is definitely going to do it way easier!
+			delete_character(char_place2)
 			#But how to add characters like a normie guy, not like
 			#psycho without any logic?
 		"shit?":

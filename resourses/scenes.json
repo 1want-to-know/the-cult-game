@@ -19,13 +19,19 @@
 	"101_2": {
 		"scene_name": "greetings_one_option2",
 		"lines": [
-			{"text": "Gotla: Yay! Follow m-!", "wait": 1},
+			{"text": "Gotla: Yay! Follow me!", "wait": 1},
 			{"text": "?: Kick him out!", "wait": 2},
-			{"text": "Gotla: This is our new mem-", "wait": 2},
+			{"text": "Gotla: This is our new member!", "wait": 2},
 			{"text": "?: New...", "wait": 1},
 			{"text": "Gotla: Yes!", "wait": 3},
 			{"text": "?: Okay then", "wait": 0.5},
-			{"text": "Gotla: Thank Infi!", "wait": 1.5}
+			{"text": "Gotla: Thank Infi!", "wait": 1.5},
+			
+			{"text": "Gotla: Phew...", "wait": 1},
+			{"text": "You: Who was that?", "wait": 2},
+			{"text": "Gotla: He's our leader! Our greatness and movement! You'll see his intelligence an-", "wait": 4},
+			{"text": "You: OK OK I got it, got it.", "wait": 2},
+			{"text": "Gotla: Oh yeah... Anyway, let's go around!", "wait": 2}
 		]
 	}
 	
