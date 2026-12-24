@@ -1,7 +1,7 @@
 extends Node
 
 #this is nessesar
-var current_scene_id = "101"
+var current_scene_id = "101_0"
 var current_scene = {} # it has chosen scene by its id
 var end_num = ""
 

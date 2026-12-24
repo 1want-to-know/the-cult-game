@@ -1,5 +1,5 @@
 {
-	"101": {
+	"101_0": {
 		"scene_name": "greetings_one",
 		"lines": [
 			{"text": "?: Ohh my mate! Hello!", "wait": 2},
@@ -8,21 +8,26 @@
 			{"text": "You: Yeah, a bit-", "wait": 1},
 			{"text": "Gotla: No problem! You can stay here!", "wait": 2.5},
 		],
-		"options": ["Refuse offer", "Accept offer"],
-		"lines_after1": [
-			{"text1": "Gotla: OKAY Then! By-bye!", "wait1": 2}
-		],
-		"lines_after2": [
-			{"text2": "Gotla: Yay! Follow m-!", "wait2": 1}
+		"options": ["Refuse offer", "Accept offer"]
+	},
+	"101_1": {
+		"scene_name": "greetings_one_option1",
+		"lines": [
+			{"text": "Gotla: OKAY Then! By-bye!", "wait": 2}
 		]
 	},
-	"102": {
-		"scene_name": "weird_old-man",
+	"101_2": {
+		"scene_name": "greetings_one_option2",
 		"lines": [
+			{"text": "Gotla: Yay! Follow m-!", "wait": 1},
 			{"text": "?: Kick him out!", "wait": 2},
 			{"text": "Gotla: This is our new mem-", "wait": 2},
 			{"text": "?: New...", "wait": 1},
-			{"text": "Gotla: Yes!", "wait": 1}
+			{"text": "Gotla: Yes!", "wait": 3},
+			{"text": "?: Okay then", "wait": 0.5},
+			{"text": "Gotla: Thank Infi!", "wait": 1.5}
 		]
 	}
+	
+	
 }
