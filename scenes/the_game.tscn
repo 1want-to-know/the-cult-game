@@ -63,14 +63,4 @@ offset_bottom = 614.0
 text = "Change the situation"
 script = ExtResource("4_4hf38")
 
-[node name="place_char_appear1" type="Node2D" parent="." unique_id=1731682198]
-z_index = 1
-position = Vector2(921, 298)
-
-[node name="place_char_appear2" type="Node2D" parent="." unique_id=2055611263]
-position = Vector2(770, 291)
-
-[node name="place_char_appear3" type="Node2D" parent="." unique_id=591629144]
-position = Vector2(238, 303)
-
 [connection signal="pressed" from="Button" to="Button" method="_on_pressed"]

@@ -4,10 +4,12 @@ extends Node2D
 @export var prana = preload("res://characters/prana.tscn")
 @export var nuuooeaa = preload("res://characters/nuuooeaa.tscn")
 
-
-@onready var char_place1 = $place_char_appear1
-@onready var char_place2 = $place_char_appear2
-@onready var char_place3 = $place_char_appear3
+#i think there's better solution!
+var characters_str_to_value = {
+	"gotla": gotla,
+	"prana": prana,
+	"nuuooeaa": nuuooeaa
+}
 
 @onready var diatext1 = $user_ui/dialog1
 @onready var diatext2 = $user_ui/dialog2
@@ -21,6 +23,7 @@ var diacount = 0
 var scenes = {} #it has scenes all the scenes
 #current_scene is in events.gd
 
+
 func _ready() -> void:
 	ev.option_1.connect(_option_1)
 	ev.option_2.connect(_option_2)
@@ -32,21 +35,37 @@ func _ready() -> void:
 
 
 func _test_change_situation(): #and you then need funcs for each scene?
-	spawn_character(gotla, char_place1)
 	play_scene(ev.current_scene_id)
 
+#am i going also to create a file only for creating a scene by
+#adding background, clouds etc?
 
-
-#before the options
 func play_scene(id: String) -> void:
 	ev.current_scene = scenes[id]
-	for line in ev.current_scene["lines"]: #this cycle can create a lot of scenes thanks to scenes.json
-		speak(line["text"])
-		await wait(line["wait"])
+	for step in ev.current_scene["steps"]:
+		if step.has("text"):
+			speak(step["text"])
+			await get_tree().create_timer(step["w_ntd"]).timeout
+			#w_ntd means wait_needtodelete since i'll add autocounting time
+		#other commands
+		elif step.has("wait"):
+			await get_tree().create_timer(step["wait"]).timeout
+		elif step.has("spawn_char"):
+			spawn_character(step["spawn_char"], step["spawn_place"])
+		elif step.has("delete_char"):
+			delete_character(step["delete_char"])
+		elif step.has("move_to_end"):
+			print(step["move_to_end"])
+			move_to_end(step["move_to_end"])
+	#options
 	if ev.current_scene.has("options"):
 		del_all_speak_show_options(id)
 	else: print("ERROR: there's no options in ", ev.current_scene["scene_name"])
 
+
+func move_to_end(ending):
+	ev.end_num = ending
+	get_tree().change_scene_to_file("res://scenes/endings.tscn")
 
 #But how to use commands like
 #play_scene_before, get_tree().change_scene_to_file() etc. then?
@@ -56,11 +75,7 @@ func _option_1():
 		"nothing":
 			print("umm... it's just nothing, I can tell you.")
 		"greetings_one":
-			#refuse offer. Nah, i won't remember it and compare with real text. do sth with this
-			ev.end_num = "end_1" #--END1:_SURPRIZE!--
 			play_scene("101_1")
-			#extend by adding some dialog
-			get_tree().change_scene_to_file("res://scenes/endings.tscn")
 		"shit?":
 			print("nu vitayu, shcho tobi skazhu...")
 
@@ -70,40 +85,35 @@ func _option_2():
 		"nothing":
 			print("umm... it's just nothing, I can tell you.")
 		"greetings_one":
-			#accept offer. Nah, i won't remember it and compare with real text. do sth with this
 			ev.gotla_opi.pal = true
 			play_scene("101_2")
-			await wait(1)
-			spawn_character(nuuooeaa, char_place2)
-			await wait(10) #nah nah nah! scenes.json is definitely going to do it way easier!
-			delete_character(char_place2)
-			#But how to add characters like a normie guy, not like
-			#psycho without any logic?
 		"shit?":
 			print("nu vitayu, shcho tobi skazhu...")
-
-
-#wait... Am I supposed to write in what scene we'll go after each choise?
-#I done this in options (play_scene_before), let's see where it'll provide me
 
 
 
 #some useful funcs-----------------------------------------------
 func spawn_character(char_name, spawnpnt):
-	delete_character(spawnpnt)
-	var new_char = char_name.instantiate()
-	spawnpnt.add_child(new_char)
+	var char_str_to_value = characters_str_to_value[char_name]
+	# ⬆️ makes char_name's string a valuable by looking at the table
+	var pos = Vector2i(spawnpnt[0], spawnpnt[1])
+	
+	var new_char = char_str_to_value.instantiate()
+	add_child(new_char)
+	new_char.position = pos
 
 
-func delete_character(spawnpnt):
-	if spawnpnt.get_child_count() > 0:
-		for old in spawnpnt.get_children():
-			spawnpnt.remove_child(old)
+func delete_character(char_name):
+	#in here you need only name of a character you want to delete
+	for old in get_children():
+		if old.name == char_name:
+			remove_child(old)
 			old.queue_free()
+		else: pass
 
 
-func wait(sec: float):
-	return get_tree().create_timer(sec).timeout
+func change_opinion():
+	pass
 
 
 func speak(text: String):
@@ -122,6 +132,7 @@ func del_all_speak_show_options(id) -> void:
 	diatext1.text = ""
 	diatext2.text = ""
 	opti_buttons.visible = true
+
 
 func options_text(id: String) -> void:
 	var scene = scenes[id]

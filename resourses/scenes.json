@@ -1,37 +1,42 @@
 {
 	"101_0": {
 		"scene_name": "greetings_one",
-		"lines": [
-			{"text": "?: Ohh my mate! Hello!", "wait": 2},
-			{"text": "You: Umm, hi. Who are you?", "wait": 2},
-			{"text": "Gotla: I'm Gotla! Are you lost or somethin'?", "wait": 2},
-			{"text": "You: Yeah, a bit-", "wait": 1},
-			{"text": "Gotla: No problem! You can stay here!", "wait": 2.5},
+		"steps": [
+			{"spawn_char": "gotla", "spawn_place": [920, 300]},
+			{"text": "?: Ohh my mate! Hello!", "w_ntd": 2},
+			{"text": "You: Umm, hi. Who are you?", "w_ntd": 2},
+			{"text": "Gotla: I'm Gotla! Are you lost or somethin'?", "w_ntd": 2},
+			{"text": "You: Yeah, a bit-", "w_ntd": 1},
+			{"text": "Gotla: No problem! You can stay here!", "w_ntd": 2.5},
 		],
 		"options": ["Refuse offer", "Accept offer"]
 	},
 	"101_1": {
 		"scene_name": "greetings_one_option1",
-		"lines": [
-			{"text": "Gotla: OKAY Then! By-bye!", "wait": 2}
+		"steps": [
+			{"text": "Gotla: OKAY Then! By-bye!", "w_ntd": 2},
+			{"move_to_end": "end_1"}
 		]
 	},
 	"101_2": {
 		"scene_name": "greetings_one_option2",
-		"lines": [
-			{"text": "Gotla: Yay! Follow me!", "wait": 1},
-			{"text": "?: Kick him out!", "wait": 2},
-			{"text": "Gotla: This is our new member!", "wait": 2},
-			{"text": "?: New...", "wait": 1},
-			{"text": "Gotla: Yes!", "wait": 3},
-			{"text": "?: Okay then", "wait": 0.5},
-			{"text": "Gotla: Thank Infi!", "wait": 1.5},
-			
-			{"text": "Gotla: Phew...", "wait": 1},
-			{"text": "You: Who was that?", "wait": 2},
-			{"text": "Gotla: He's our leader! Our greatness and movement! You'll see his intelligence an-", "wait": 4},
-			{"text": "You: OK OK I got it, got it.", "wait": 2},
-			{"text": "Gotla: Oh yeah... Anyway, let's go around!", "wait": 2}
+		"steps": [
+			{"change_opinion": [{"char": "gotla", "opinion": "pal", "state": "true"}]},
+			{"text": "Gotla: Yay! Follow me!", "w_ntd": 1},
+			{"spawn_char": "nuuooeaa", "spawn_place": [700, 300]},
+			{"text": "?: Kick him out!", "w_ntd": 2},
+			{"text": "Gotla: This is our new member!", "w_ntd": 2},
+			{"text": "?: New...", "w_ntd": 1},
+			{"text": "Gotla: Yes!", "w_ntd": 3},
+			{"text": "?: Okay then", "w_ntd": 0.5},
+			{"text": "Gotla: Thank Infi!", "w_ntd": 1.5},
+			{     "wait": 2},
+			{"delete_char": "nuuooeaa"},
+			{"text": "Gotla: Phew...", "w_ntd": 1},
+			{"text": "You: Who was that?", "w_ntd": 2},
+			{"text": "Gotla: He's our leader! Our greatness and movement! You'll see his intelligence an-", "w_ntd": 4},
+			{"text": "You: OK OK I got it, got it.", "w_ntd": 2},
+			{"text": "Gotla: Oh yeah... Anyway, let's go around!", "w_ntd": 2}
 		]
 	}
 	
