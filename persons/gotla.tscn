@@ -1,20 +1,20 @@
 [gd_scene format=3 uid="uid://d4f1u3xabf7bj"]
 
-[ext_resource type="Script" uid="uid://dxopythl1u6xa" path="res://codes/gotla_code.gd" id="1_veoir"]
-[ext_resource type="Script" uid="uid://c4r7t821477xu" path="res://codes/opi_stats.gd" id="2_veoir"]
-[ext_resource type="Texture2D" uid="uid://beg6r75bkdc0a" path="res://images/gotla.png" id="3_veoir"]
+[ext_resource type="Script" uid="uid://dxopythl1u6xa" path="res://codes/gotla_code.gd" id="1_l4lrn"]
+[ext_resource type="Script" uid="uid://c4r7t821477xu" path="res://codes/opi_stats.gd" id="2_ghy61"]
+[ext_resource type="Texture2D" uid="uid://beg6r75bkdc0a" path="res://images/gotla.png" id="3_u80br"]
 
 [sub_resource type="Resource" id="Resource_w211t"]
-script = ExtResource("2_veoir")
+script = ExtResource("2_ghy61")
 name = "gotla"
 metadata/_custom_type_script = "uid://c4r7t821477xu"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wfnf1"]
-atlas = ExtResource("3_veoir")
+atlas = ExtResource("3_u80br")
 region = Rect2(0, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yxv0f"]
-atlas = ExtResource("3_veoir")
+atlas = ExtResource("3_u80br")
 region = Rect2(32, 0, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_7wdg0"]
@@ -33,10 +33,10 @@ animations = [{
 }]
 
 [node name="gotla" type="CharacterBody2D" unique_id=982802066]
-script = ExtResource("1_veoir")
+script = ExtResource("1_l4lrn")
 stats = SubResource("Resource_w211t")
 
-[node name="char1" type="AnimatedSprite2D" parent="." unique_id=123125685]
+[node name="pers1" type="AnimatedSprite2D" parent="." unique_id=123125685]
 scale = Vector2(10, 10)
 sprite_frames = SubResource("SpriteFrames_7wdg0")
 animation = &"new_animation"

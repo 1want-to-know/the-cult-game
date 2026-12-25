@@ -7,7 +7,7 @@
 			{"text": "You: Umm, hi. Who are you?", "w_ntd": 2},
 			{"text": "Gotla: I'm Gotla! Are you lost or somethin'?", "w_ntd": 2},
 			{"text": "You: Yeah, a bit-", "w_ntd": 1},
-			{"text": "Gotla: No problem! You can stay here!", "w_ntd": 2.5},
+			{"text": "Gotla: No problem! You can stay here!", "w_ntd": 2.5}
 		],
 		"options": ["Refuse offer", "Accept offer"]
 	},
@@ -21,7 +21,10 @@
 	"101_2": {
 		"scene_name": "greetings_one_option2",
 		"steps": [
-			{"change_opinion": [{"char": "gotla", "opinion": "pal", "state": "true"}]},
+			{"change_opinion": {
+				"char": "gotla_opi", "opinion": "pal", "state": true
+				}
+			},
 			{"text": "Gotla: Yay! Follow me!", "w_ntd": 1},
 			{"spawn_char": "nuuooeaa", "spawn_place": [700, 300]},
 			{"text": "?: Kick him out!", "w_ntd": 2},
@@ -32,6 +35,10 @@
 			{"text": "Gotla: Thank Infi!", "w_ntd": 1.5},
 			{     "wait": 2},
 			{"delete_char": "nuuooeaa"},
+			{"change_opinion": {
+				"char": "nuuooeaa_opi", "opinion": "suspicious", "state": true
+				}
+			},
 			{"text": "Gotla: Phew...", "w_ntd": 1},
 			{"text": "You: Who was that?", "w_ntd": 2},
 			{"text": "Gotla: He's our leader! Our greatness and movement! You'll see his intelligence an-", "w_ntd": 4},

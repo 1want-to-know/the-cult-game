@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cqn5ahbckygop"]
 
-[ext_resource type="PackedScene" uid="uid://dswlc2xcqnyvp" path="res://characters/main_ghangde.tscn" id="1_cltob"]
+[ext_resource type="PackedScene" uid="uid://dswlc2xcqnyvp" path="res://persons/main_ghangde.tscn" id="1_cltob"]
 [ext_resource type="Script" uid="uid://b350i2m6cwmpl" path="res://codes/the_game.gd" id="1_i7k80"]
 [ext_resource type="Texture2D" uid="uid://deeaw7frfwris" path="res://backgrounds/background-outdoor1.png" id="2_hscpy"]
 [ext_resource type="PackedScene" uid="uid://dag2xhej8rj54" path="res://scenes/user_ui.tscn" id="2_v8ewd"]
@@ -52,7 +52,7 @@ offset_top = 1.0
 offset_right = 1156.0
 offset_bottom = 648.0
 
-[node name="main_character" parent="." unique_id=1977380040 instance=ExtResource("1_cltob")]
+[node name="main_person" parent="." unique_id=1977380040 instance=ExtResource("1_cltob")]
 position = Vector2(238, 303)
 
 [node name="Button" type="Button" parent="." unique_id=169157536]

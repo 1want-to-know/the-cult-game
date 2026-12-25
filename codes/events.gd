@@ -11,7 +11,7 @@ signal option_2
 signal change_the_situation
 signal change_opinion
 
-#character's opinions
+#person's opinions
 @export var gotla_opi: opi_stats
 @export var prana_opi: opi_stats
 @export var nuuooeaa_opi: opi_stats

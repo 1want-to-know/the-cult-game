@@ -49,7 +49,7 @@ animations = [{
 [node name="main_ghangde" type="CharacterBody2D" unique_id=740560369]
 script = ExtResource("1_npico")
 
-[node name="char1" type="AnimatedSprite2D" parent="." unique_id=328888923]
+[node name="pers1" type="AnimatedSprite2D" parent="." unique_id=328888923]
 scale = Vector2(10, 10)
 sprite_frames = SubResource("SpriteFrames_ewkdj")
 autoplay = "default"

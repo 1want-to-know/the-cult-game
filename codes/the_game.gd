@@ -1,11 +1,11 @@
 extends Node2D
 
-@export var gotla = preload("res://characters/gotla.tscn")
-@export var prana = preload("res://characters/prana.tscn")
-@export var nuuooeaa = preload("res://characters/nuuooeaa.tscn")
+@export var gotla = preload("res://persons/gotla.tscn")
+@export var prana = preload("res://persons/prana.tscn")
+@export var nuuooeaa = preload("res://persons/nuuooeaa.tscn")
 
 #i think there's better solution!
-var characters_str_to_value = {
+@onready var persons_str_to_value = {
 	"gotla": gotla,
 	"prana": prana,
 	"nuuooeaa": nuuooeaa
@@ -51,12 +51,15 @@ func play_scene(id: String) -> void:
 		elif step.has("wait"):
 			await get_tree().create_timer(step["wait"]).timeout
 		elif step.has("spawn_char"):
-			spawn_character(step["spawn_char"], step["spawn_place"])
+			spawn_person(step["spawn_char"], step["spawn_place"])
 		elif step.has("delete_char"):
-			delete_character(step["delete_char"])
+			delete_person(step["delete_char"])
 		elif step.has("move_to_end"):
 			print(step["move_to_end"])
 			move_to_end(step["move_to_end"])
+		elif step.has("change_opinion"):
+			var chop = step["change_opinion"]
+			change_opinion(chop["char"], chop["opinion"], chop["state"])
 	#options
 	if ev.current_scene.has("options"):
 		del_all_speak_show_options(id)
@@ -67,8 +70,7 @@ func move_to_end(ending):
 	ev.end_num = ending
 	get_tree().change_scene_to_file("res://scenes/endings.tscn")
 
-#But how to use commands like
-#play_scene_before, get_tree().change_scene_to_file() etc. then?
+#Want to delete option1 and option2?
 func _option_1():
 	hide_options()
 	match ev.current_scene["scene_name"]:
@@ -85,7 +87,6 @@ func _option_2():
 		"nothing":
 			print("umm... it's just nothing, I can tell you.")
 		"greetings_one":
-			ev.gotla_opi.pal = true
 			play_scene("101_2")
 		"shit?":
 			print("nu vitayu, shcho tobi skazhu...")
@@ -93,8 +94,8 @@ func _option_2():
 
 
 #some useful funcs-----------------------------------------------
-func spawn_character(char_name, spawnpnt):
-	var char_str_to_value = characters_str_to_value[char_name]
+func spawn_person(char_name, spawnpnt):
+	var char_str_to_value = persons_str_to_value[char_name]
 	# ⬆️ makes char_name's string a valuable by looking at the table
 	var pos = Vector2i(spawnpnt[0], spawnpnt[1])
 	
@@ -103,8 +104,8 @@ func spawn_character(char_name, spawnpnt):
 	new_char.position = pos
 
 
-func delete_character(char_name):
-	#in here you need only name of a character you want to delete
+func delete_person(char_name):
+	#in here you need only name of a person you want to delete
 	for old in get_children():
 		if old.name == char_name:
 			remove_child(old)
@@ -112,8 +113,12 @@ func delete_character(char_name):
 		else: pass
 
 
-func change_opinion():
-	pass
+func change_opinion(person, opinion, state):
+	ev[person][opinion] = state
+	print(person)
+	print(opinion)
+	print(ev[person][opinion])
+	
 
 
 func speak(text: String):
