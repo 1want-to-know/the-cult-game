@@ -73,24 +73,11 @@ func move_to_end(ending):
 #Want to delete option1 and option2?
 func _option_1():
 	hide_options()
-	match ev.current_scene["scene_name"]:
-		"nothing":
-			print("umm... it's just nothing, I can tell you.")
-		"greetings_one":
-			play_scene("101_1")
-		"shit?":
-			print("nu vitayu, shcho tobi skazhu...")
+	play_scene(ev.current_scene["options"]["option_lead_to"])
 
 func _option_2():
 	hide_options()
-	match ev.current_scene["scene_name"]:
-		"nothing":
-			print("umm... it's just nothing, I can tell you.")
-		"greetings_one":
-			play_scene("101_2")
-		"shit?":
-			print("nu vitayu, shcho tobi skazhu...")
-
+	play_scene(ev.current_scene["options"]["option_lead_to_2"])
 
 
 #some useful funcs-----------------------------------------------
@@ -141,8 +128,8 @@ func del_all_speak_show_options(id) -> void:
 
 func options_text(id: String) -> void:
 	var scene = scenes[id]
-	option_button1.text = scene["options"][0]
-	option_button2.text = scene["options"][1]
+	option_button1.text = scene["options"]["names"][0]
+	option_button2.text = scene["options"]["names"][1]
 
 
 func hide_options() -> void:

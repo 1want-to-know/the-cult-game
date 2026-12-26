@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-@onready var char1s = get_node("char1") #it's his sprite
+@onready var pers1s = get_node("pers1") #it's his sprite
 
 func _ready() -> void:
 	ev.option_1.connect(_option_1)

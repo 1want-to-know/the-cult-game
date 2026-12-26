@@ -9,7 +9,11 @@
 			{"text": "You: Yeah, a bit-", "w_ntd": 1},
 			{"text": "Gotla: No problem! You can stay here!", "w_ntd": 2.5}
 		],
-		"options": ["Refuse offer", "Accept offer"]
+		"options": {
+			"names": ["Refuse offer", "Accept offer"],
+			"option_lead_to": "101_1",
+			"option_lead_to_2": "101_2"
+		}
 	},
 	"101_1": {
 		"scene_name": "greetings_one_option1",
